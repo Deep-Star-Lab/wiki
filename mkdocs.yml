@@ -79,7 +79,7 @@ plugins:
             Bitnet Transform Türkçe Rehber: BitNet 1.58-bit Fine-tuning (Turkish translation)
             Türkçe Morfolojik Tokenizer: Turkish Morphological Tokenizer
             Ternary Backward Mekanizması: Ternary Backward Mechanism
-            Talimat Veri Seti: Instruction Dataset
+            Dataset Arşivi: Dataset Archive
             Depolar: Repositories
             Sözlük: Glossary
             Topluluk: Community
@@ -142,7 +142,7 @@ nav:
       - Genel Bakış: projects/index.md
       - Türkçe Morfolojik Tokenizer: projects/turkish-tokenizer.md
       - Ternary Backward Mekanizması: projects/ternary-backward.md
-      - Talimat Veri Seti: projects/instruction-dataset.md
+      - Dataset Arşivi: projects/datasets.md
   - Depolar: repos.md
   - Kaynaklar:
       - Öğrenme Kaynakları: resources/learning.md
