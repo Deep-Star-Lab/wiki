@@ -4,6 +4,9 @@
 Here the emphasis is less on model comparisons and more on the math and software behind the work,
 open-source tooling, and the solutions our members use in the real world.
 
+We oppose the concentration of AI in the hands of large companies and radicalization among users.
+We stand for AI ethics and are against the thoughtless use of this technology.
+
 !!! tip "What is this wiki?"
     This space gathers getting-started guides, project records, resources and
     community rules in one place.
