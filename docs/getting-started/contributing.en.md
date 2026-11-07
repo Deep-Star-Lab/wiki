@@ -11,6 +11,13 @@ A short roadmap for those who want to contribute to Deep Star Lab.
 - Update / translate existing pages
 - Report bugs and suggestions (issues)
 
+## Ways to Help Projects
+
+- Resource or compute support
+- Help with literature review
+- Code cleanup and mathematical help
+- Help with the project core
+
 ## Steps
 
 1. Fork the repository
