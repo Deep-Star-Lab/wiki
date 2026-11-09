@@ -1,7 +1,7 @@
 ---
 title: Deep Star Lab Dataset Archive
 summary: All datasets created, collected and filtered within Deep Star Lab.
-status: active
+stage: active
 order: 20
 owners: []
 ---

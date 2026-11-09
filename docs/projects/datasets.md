@@ -1,7 +1,7 @@
 ---
 title: Deep Star Lab Dataset Arşivi
 summary: Deep Star Lab Bünyesinde Oluşturulan,Toplanan,Filtrelenen Tüm Veri Setleri
-status: active
+stage: active
 order: 20
 owners: []
 ---

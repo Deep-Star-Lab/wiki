@@ -1,7 +1,7 @@
 ---
 title: Türkçeye Özel Morfolojik Tokenizer
 summary: Türkçenin morfolojik yapısına uygun, dil modellerinin ilk katmanına doğrudan bağlanabilen bir tokenizer şablonu.
-status: active
+stage: active
 order: 10
 owners: []
 ---

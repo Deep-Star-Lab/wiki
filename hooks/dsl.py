@@ -19,7 +19,7 @@
        <!-- dsl:repos -->               GitHub depo vitrini (data/repos.json, scripts/fetch_repos.py)
        <!-- dsl:projects -->            docs/projects/*.md front matter'ından proje kartları
 
-Proje sayfalarında `status`, `owners`, `repo`, `hf` front matter alanları künyeye eklenir.
+Proje sayfalarında `stage`, `owners`, `repo`, `hf` front matter alanları künyeye eklenir.
 
 Dil, aktif Material dilinden alınır (i18n eklentisi her derlemede ayarlar).
 Test için bugünün tarihi `DSL_TODAY=YYYY-MM-DD` ile sabitlenebilir.
@@ -356,10 +356,10 @@ def ledger_list(data: dict, today: dt.date, n: int, lang: str) -> str:
 def byline(meta: dict, people: dict, lang: str, page_src: str) -> str | None:
     t = TEXT[lang]
     lines = []
-    status = meta.get("status")
+    status = meta.get("stage")
     if status:
         if status not in STATUSES:
-            raise PluginError(f"[dsl] {page_src}: status {', '.join(STATUSES)} değerlerinden biri olmalı")
+            raise PluginError(f"[dsl] {page_src}: stage {', '.join(STATUSES)} değerlerinden biri olmalı")
         lines.append(f'<p><strong>{_e(t["status"])}:</strong> '
                      f'<span class="dsl-status dsl-status--{status}">{_e(t["st"][status])}</span></p>')
     for key in ("owners", "authors", "translators"):
@@ -617,11 +617,11 @@ def projects_md(docs_dir: str, lang: str) -> str:
         slug = f.stem
         src = pdir / f"{slug}.{lang}.md"
         meta = _front_matter(src if lang != "tr" and src.exists() else f)
-        for key in ("title", "summary", "status"):
+        for key in ("title", "summary", "stage"):
             if not meta.get(key):
                 raise PluginError(f"[dsl] projects/{f.name}: front matter `{key}` zorunlu")
-        if meta["status"] not in STATUSES:
-            raise PluginError(f"[dsl] projects/{f.name}: status {', '.join(STATUSES)} değerlerinden biri olmalı")
+        if meta["stage"] not in STATUSES:
+            raise PluginError(f"[dsl] projects/{f.name}: stage {', '.join(STATUSES)} değerlerinden biri olmalı")
         cards.append((int(meta.get("order", 100)), slug, meta))
     if not cards:
         return f'<p class="dsl-lb__empty">{_e(t["no_projects"])}</p>'
@@ -629,7 +629,7 @@ def projects_md(docs_dir: str, lang: str) -> str:
     for _, slug, meta in sorted(cards, key=lambda c: (c[0], c[1])):
         out += [f"-   **[{meta['title']}]({slug}.md)**", "", "    ---", "",
                 f"    {str(meta['summary']).strip()}", "",
-                f'    <span class="dsl-status dsl-status--{meta["status"]}">{_e(t["st"][meta["status"]])}</span>', ""]
+                f'    <span class="dsl-status dsl-status--{meta["stage"]}">{_e(t["st"][meta["stage"]])}</span>', ""]
     out.append("</div>")
     return "\n".join(out)
 

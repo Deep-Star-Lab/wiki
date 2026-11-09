@@ -1,7 +1,7 @@
 ---
 title: Ternary Modeller İçin Özel Backward Mekanizması
 summary: Ternary modellerde gradyanların bozulması ve türev alınamazlığı nedeniyle geliştirilen, STE için bir alternatif.
-status: active
+stage: active
 order: 20
 owners: []
 ---

@@ -3,7 +3,7 @@
 # sonra <kisa-ad>.en.md ile İngilizce karşılığını ekleyin.
 title: Proje adı
 summary: Projeyi anlatan tek cümle (proje listesindeki kartta görünür).
-status: planned          # active | planned | paused | done
+stage: planned          # active | planned | paused | done
 order: 100               # listedeki sıra (küçük olan önce)
 owners: []               # [ad-soyad, ...]  (data/authors.yml'deki kimlikler)
 # repo: https://github.com/Deep-Star-Lab/<depo>

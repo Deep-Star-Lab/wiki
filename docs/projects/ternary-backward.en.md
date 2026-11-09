@@ -1,7 +1,7 @@
 ---
 title: Custom Backward Mechanism for Ternary Models
 summary: An alternative to STE, developed because gradients break down and rounding is non-differentiable in ternary models.
-status: active
+stage: active
 order: 20
 owners: []
 ---

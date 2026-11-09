@@ -1,7 +1,7 @@
 ---
 title: Morphological Tokenizer for Turkish
 summary: A tokenizer template built around Turkish morphology that connects directly to a language model's first layer.
-status: active
+stage: active
 order: 10
 owners: []
 ---
