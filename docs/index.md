@@ -4,6 +4,9 @@
 Burada model karşılaştırmasından çok işin matematiği ve yazılım kısmı, açık kaynak araçlar ve
 üyelerin gerçek dünyada kullandığı çözümler öne çıkar.
 
+Yapay zekanın büyük şirketlerin elinde tekelleşmesine ve kullanıcılar arası radikalleşmeye karşıyız.
+Yapay zeka etiğini savunuyor, bu teknolojinin bilinçsizce kullanılmasına karşı çıkıyoruz.
+
 !!! tip "Bu wiki nedir?"
     Bu alan; başlangıç rehberlerini, proje kayıtlarını, kaynakları ve
     topluluk kurallarını tek bir yerde toplar.

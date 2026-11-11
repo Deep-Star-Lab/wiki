@@ -11,6 +11,13 @@ Deep Star Lab'a katkı sunmak isteyenler için kısa bir yol haritası.
 - Mevcut sayfaları güncelleme / çeviri
 - Hata düzeltme ve öneri (issue)
 
+## Projeler İçin Yardım Türleri
+
+- Kaynak veya işlem gücü desteği
+- Literatür taraması için yardım
+- Kod temizliğini sağlamak, matematiksel yardım
+- Proje çekirdeğinde yardım
+
 ## Adımlar
 
 1. Repoyu fork'layın
