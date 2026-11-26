@@ -1,36 +1,35 @@
 ---
-title: Deep Star Lab Dataset Arşivi
-summary: Deep Star Lab Bünyesinde Oluşturulan,Toplanan,Filtrelenen Tüm Veri Setleri
+title: Deep Star Lab Dataset Archive
+summary: All datasets created, collected and filtered within Deep Star Lab.
 stage: active
 order: 20
 owners: []
 ---
 
-## Özet
+## Summary
 
-Deep Star Lab'in ana veri seti arşividir, arşiv olarak sunulmak yerine ayrı bir proje olarak ele alınmıştır.
+This is Deep Star Lab's main dataset archive. Rather than being offered only as an archive, it is treated as a separate project.
 
-## Neden?
+## Why?
 
+Datasets are the main learning source of models, and although many of them are open, they have no backups,
+they exist only in certain formats, and datasets with the right mix are held by a few companies.
+This archive was created for that reason.
 
-Modellerin, ana öğrenme kaynağı olan veri setleri her nekadar açık olsada. Yedeklerinin olmaması, Sadece belirli kalıplarda olması ve doğru karışımda veri setlerinin
-belirli şirketlerin elinde olmasından ötürü bu arşiv oluşturulmuştur
+## Access
 
-## Erişim İçin
+Once the first versions of the archive are ready, they will be available from this page.
 
-Arşivin ilk versiyonları hazır olduğunda bu sayfadan erişilebilir olacaktır.
+## Status
 
+Under active development.
 
-## Durum
+## Roadmap
 
-Aktif geliştirme aşamasında.
+- [ ] Back up the core open datasets
+- [ ] Analyze the core datasets
+- [ ] First synthetic examples
 
-## Yol haritası
+## How to join
 
-- [ ] Temel Açık Veri Setlerinin Yedeklenmesi
-- [ ] Temel Veri Setlerinin Analizi
-- [ ] İlk Sentetik Örnekler
-
-## Nasıl katılırım?
-
-Katılmak için [Katkı Rehberi](../getting-started/contributing.md)'ni okuyun ve Discord'da proje sorumlularına ulaşın.
+Read the [Contributing Guide](../getting-started/contributing.md) and reach the project maintainers on Discord.

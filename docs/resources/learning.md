@@ -1,8 +1,8 @@
-# Öğrenme Kaynakları
+# Learning Resources
 
-Topluluğun önerdiği makale, kurs ve araç listesi.
+Articles, courses and tools recommended by the community.
 
 
-## Makale okuma listesi
+## Paper reading list
 
 <!-- dsl:reading -->

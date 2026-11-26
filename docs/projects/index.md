@@ -1,10 +1,10 @@
-# Projeler
+# Projects
 
-Deep Star Lab üyelerinin ürettiği ve aktif olarak geliştirdiği projeler.
+Projects produced and actively developed by Deep Star Lab members.
 
 <!-- dsl:projects -->
 
-!!! info "Yeni proje eklemek"
-    [`templates/project.md`](https://github.com/Deep-Star-Lab/wiki/blob/main/templates/project.md) şablonunu
-    `docs/projects/` altına kopyalayın ve alanlarını doldurun; kart bu listeye kendiliğinden eklenir.
-    Sorumlular için `data/authors.yml`'deki kimlikleri kullanın. Kod depolarımızı [Depolar](../repos.md) sayfasında görebilirsiniz.
+!!! info "Adding a project"
+    Copy the [`templates/project.md`](https://github.com/Deep-Star-Lab/wiki/blob/main/templates/project.md) template
+    into `docs/projects/` and fill in its fields; the card is added to this list automatically.
+    Use the ids from `data/authors.yml` for maintainers. You can browse our code on the [Repositories](../repos.md) page.

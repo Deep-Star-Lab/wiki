@@ -1,58 +1,58 @@
-# Topluluk Kuralları
+# Community Rules
 
-Deep Star Lab açık, bağımsız ve üretim odaklı bir topluluktur. Bu kurallar o ilkeleri korumak içindir;
-kısa tuttuk ki okunsun. Metin ilk sürümdür, değişiklikler diğer sayfalar gibi PR ile yapılır.
+Deep Star Lab is an open, independent, production-focused community. These rules exist to protect those
+principles; we kept them short so they get read. This is the first version; changes are made by PR like any other page.
 
-## 1. Temel ilke
+## 1. Core principle
 
-Burada fikirler serbestçe tartışılır, ama **kişilere** saygı gösterilir. Teknik eleştiri teşvik edilir;
-kişiye yönelik hakaret, taciz ve ayrımcılık kabul edilmez.
+Ideas are discussed freely here, but **people** are treated with respect. Technical criticism is encouraged;
+personal insults, harassment and discrimination are not tolerated.
 
-## 2. İletişim
+## 2. Communication
 
-- Ortak diller Türkçe ve İngilizcedir. Uluslararası bir toplulukuz; bir konu herkesi ilgilendiriyorsa İngilizce özet ekleyin.
-- Soru sormaktan çekinmeyin. Yeni başlayanlara sabırlı olun.
-- Tartışmayı doğru kanalda yapın: genel sohbet, proje konuşması ve hata bildirimi birbirine karışmasın.
+- Our common languages are Turkish and English. We are an international community; if a topic concerns everyone, add an English summary.
+- Don't hesitate to ask questions. Be patient with newcomers.
+- Use the right channel: general chat, project talk and bug reports should not be mixed.
 
-## 3. Atıf ve telif
+## 3. Attribution and copyright
 
-- Çeviri ve özetlerde **orijinal yazarlar ve bağlantı** zorunludur. Sayfa künyesi bunu standart biçimde gösterir (bkz. [Katkı Rehberi](getting-started/contributing.md)).
-- Çeviri yapmadan önce orijinalin lisansını ve çeviriye izin verip vermediğini kontrol edin.
-- Başkasının çalışmasını kendi adınıza yayınlamak yasaktır. Kullandığınız her kaynağı belirtin.
-- Terim tutarlılığı için çevirilerde [Sözlük](resources/glossary.md)'ü kullanın.
+- Translations and summaries **must credit the original authors and link to the source**. The page byline shows this in a standard format (see the [Contributing Guide](getting-started/contributing.md)).
+- Before translating, check the original's license and whether translation is allowed.
+- Publishing someone else's work under your own name is forbidden. Cite every source you use.
+- Use the [Glossary](resources/glossary.md) in translations for consistent terminology.
 
-## 4. Katkı kuralları
+## 4. Contribution rules
 
-- Değişiklikler pull request ile yapılır ve en az bir kişi tarafından incelenir.
-- PR açıklamasında *ne* ve *neden* yazılı olsun. Site `mkdocs build --strict` ile derlenebilmelidir.
-- Her yeni sayfanın İngilizce karşılığı (`.en.md`) eklenir; en azından başlık ve özet.
-- Büyük değişikliklerden önce bir issue açıp fikrinizi paylaşın.
+- Changes are made through pull requests and reviewed by at least one person.
+- State *what* and *why* in the PR description. The site must build with `mkdocs build --strict`.
+- Every new page gets an English counterpart (`.en.md`); at minimum the title and a summary.
+- Before large changes, open an issue to share your idea.
 
-## 5. Liderlik tablosu dürüstlüğü
+## 5. Leaderboard integrity
 
-- Her katkı **doğrulanabilir bir kanıt** (PR, sayfa, depo, makale) ile eklenir.
-- Puan şişirmek, otomatik/sahte katkı üretmek ya da başkasının emeğini kendine yazmak yasaktır.
-- Hatalı bir kayıt fark edilirse düzeltilir ya da silinir. İtirazlar issue veya PR üzerinden açık yapılır.
-- Puan kuralları [Liderlik Tablosu](leaderboard.md) sayfasındadır ve herkes için aynıdır.
+- Every contribution is added with **verifiable proof** (PR, page, repository, paper).
+- Inflating points, generating automated/fake contributions or claiming someone else's work is forbidden.
+- A wrong entry that is noticed is corrected or removed. Objections are raised openly via an issue or PR.
+- The scoring rules are on the [Leaderboard](leaderboard.md) page and are the same for everyone.
 
-## 6. Güvenlik ve gizlilik
+## 6. Security and privacy
 
-- API anahtarı, parola, token gibi sırları asla paylaşmayın; yanlışlıkla paylaşırsanız hemen iptal edin.
-- Veri seti ve model yayınlarken kişisel veri ve lisans durumunu kontrol edin.
-- Başkasının kişisel bilgisini izinsiz paylaşmak (doxxing) yasaktır.
+- Never share secrets such as API keys, passwords or tokens; if you leak one by accident, revoke it immediately.
+- When releasing datasets and models, check personal data and license status.
+- Sharing someone's personal information without consent (doxxing) is forbidden.
 
-## 7. Spam ve tanıtım
+## 7. Spam and promotion
 
-İzinsiz reklam, toplu davet ve ilgisiz bağlantı paylaşımı yapılmaz. Kendi projenizi paylaşmak serbesttir,
-yeter ki toplulukla ilgili olsun ve tekrar tekrar yapılmasın.
+No unsolicited advertising, mass invitations or unrelated links. Sharing your own project is welcome as long as
+it is relevant to the community and not repeated over and over.
 
-## 8. Sansürsüzlük ve sınırları
+## 8. Uncensored, with limits
 
-Bağımsızlık ve erişilebilirlik ilkemiz, fikirlerin ve bilginin serbestçe dolaşması demektir. Buna rağmen
-**yasa dışı içerik, taciz, kişisel bilgi ifşası ve zararlı yazılım** topluluk dışıdır.
+Our principle of independence and accessibility means ideas and information circulate freely. Even so,
+**illegal content, harassment, exposure of personal information and malware** are outside the community.
 
-## 9. Uygulama
+## 9. Enforcement
 
-Kural ihlallerinde sırayla: sözlü uyarı → geçici uzaklaştırma → kalıcı çıkarma uygulanır; ağır ihlallerde
-adımlar atlanabilir. Bir ihlali bir moderatöre Discord üzerinden ya da GitHub'da issue açarak bildirebilirsiniz.
-Kararlara itiraz edilebilir.
+For violations we apply, in order: a verbal warning → temporary suspension → permanent removal; severe violations
+may skip steps. You can report a violation to a moderator on Discord or by opening an issue on GitHub.
+Decisions can be appealed.

@@ -1,42 +1,43 @@
 ---
-title: Ternary Modeller İçin Özel Backward Mekanizması
-summary: Ternary modellerde gradyanların bozulması ve türev alınamazlığı nedeniyle geliştirilen, STE için bir alternatif.
+title: Custom Backward Mechanism for Ternary Models
+summary: An alternative to STE, developed because gradients break down and rounding is non-differentiable in ternary models.
 stage: active
 order: 20
 owners: []
 ---
 
-# Ternary Modeller İçin Özel Backward Mekanizması
+# Custom Backward Mechanism for Ternary Models
 
-!!! note "Taslak sayfa"
-    Bu sayfa projenin kısa açıklamasından oluşturulmuş bir iskelettir; ayrıntıları proje sorumluları ekleyecek.
+!!! note "Draft page"
+    This page is a skeleton built from the project short description; the maintainers will add the details.
 
-## Özet
+## Summary
 
-[Ternary](../resources/glossary.md#ternary) modellerde ağırlıklar ayrık değerlerle temsil edilir ve yuvarlama işlemi
-türevlenemez. Bu proje, bu soruna yönelik [Düz Geçiş Tahmincisi (STE)](../resources/glossary.md#ste) için bir alternatif geliştiriyor.
+In [ternary](../resources/glossary.md#ternary) models, weights are represented with discrete values and the rounding step is
+non-differentiable. This project develops an alternative to the [Straight-Through Estimator (STE)](../resources/glossary.md#ste)
+for this problem.
 
-## Neden?
+## Why?
 
-Gradyanların yuvarlama adımından geçebilmesi için STE yuvarlamayı yok sayar. Ancak ternary modellerde
-[gradyanlar](../resources/glossary.md#gradient) bozulabiliyor; bu projenin çıkış noktası bu sorun.
+STE ignores rounding so that gradients can pass through it. However, in ternary models the
+[gradients](../resources/glossary.md#gradient) can break down; that is the starting point of this project.
 
-## Yaklaşım
+## Approach
 
-_Ayrıntılar proje sorumluları tarafından eklenecek._ Arka plan için
-[Bitnet 1.58 çevirisi](../resources/q.md) ve okuma listesindeki
-[kuantizasyon bölümü](../resources/learning.md#konu-quantization) faydalıdır.
+_Details will be added by the project maintainers._ For background, the
+[BitNet 1.58 translation](../resources/q.md) and the
+[quantization section](../resources/learning.md#konu-quantization) of the reading list are useful.
 
-## Durum
+## Status
 
-Aktif geliştirme aşamasında.
+Under active development.
 
-## Yol haritası
+## Roadmap
 
-- [ ] Problemin ölçülebilir tanımı
-- [ ] Alternatif mekanizmanın ilk uygulaması
-- [ ] STE ile karşılaştırma
+- [ ] A measurable definition of the problem
+- [ ] First implementation of the alternative mechanism
+- [ ] Comparison with STE
 
-## Nasıl katılırım?
+## How to join
 
-Katılmak için [Katkı Rehberi](../getting-started/contributing.md)'ni okuyun ve Discord'da proje sorumlularına ulaşın.
+Read the [Contributing Guide](../getting-started/contributing.md) and reach the project maintainers on Discord.

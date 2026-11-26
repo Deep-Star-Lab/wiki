@@ -1,26 +1,25 @@
-# Genel Bakış
+# Overview
 
-Bu sayfa, Deep Star Lab topluluğuna yeni katılanlar için temel adımlarını özetler.
+This page summarizes the basic steps for people who are new to the Deep Star Lab community.
 
-## Gereksinimler
+## Requirements
 
-- GitHub hesabı
-- Google Colab veya Kaggle Notebook
-- Temel komut satırı bilgisi
-- Huggingface hesabı
+- A GitHub account
+- Google Colab or Kaggle Notebook
+- Basic command-line knowledge
+- A Hugging Face account
 
-## Wiki'ye Katkıda Bulunma
+## Contributing to the Wiki
 
 ```bash
-# Example: clone the repository and install dependencies
+# Clone the repository and install dependencies
 git clone https://github.com/Deep-Star-Lab/wiki.git
 cd wiki
-# Gerekli paketleri kur
 pip install -r requirements.txt
-# Build the site locally
+# Build and preview the site locally
 mkdocs serve
 ```
 
-## Temel Projeler Geliştirme
+## Developing Core Projects
 
-**Yakında**
+**Coming soon**

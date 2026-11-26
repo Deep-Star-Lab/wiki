@@ -1,39 +1,36 @@
 # Deep Star Lab
 
-**Deep Star Lab**, yapay zeka alanında **üretim odaklı** çalışan bir topluluktur.
-Burada model karşılaştırmasından çok işin matematiği ve yazılım kısmı, açık kaynak araçlar ve
-üyelerin gerçek dünyada kullandığı çözümler öne çıkar.
+**Deep Star Lab** is a community working on AI with a **production-first** mindset.
+Here the emphasis is less on model comparisons and more on the math and software behind the work,
+open-source tooling, and the solutions our members use in the real world.
 
-Yapay zekanın büyük şirketlerin elinde tekelleşmesine ve kullanıcılar arası radikalleşmeye karşıyız.
-Yapay zeka etiğini savunuyor, bu teknolojinin bilinçsizce kullanılmasına karşı çıkıyoruz.
+We oppose the concentration of AI in the hands of large companies and radicalization among users.
+We stand for AI ethics and are against the thoughtless use of this technology.
 
-!!! tip "Bu wiki nedir?"
-    Bu alan; başlangıç rehberlerini, proje kayıtlarını, kaynakları ve
-    topluluk kurallarını tek bir yerde toplar.
+!!! tip "What is this wiki?"
+    This space gathers getting-started guides, project records, resources and
+    community rules in one place.
 
-## Neden Deep Star Lab?
+## Why Deep Star Lab?
 
-- **Üretime odaklı** — demo değil, gerçek ürün.
-- **Uluslararası** — dünyadaki herkese hitap eder.
-- **Açık işbirliği** — herkes katkı sunabilir,tekelleşmeye karşıyız.
-- **Bağımsız** - tek bir merkezi yapıya,devlete ve şirkete bağımlı değiliz, sadece yapay zeka değil genel internetin sansürsüzlüğü ve erişilebilirliği içinde çalışırız.
-- **Tecrübe** - ana çekirdek kadro basit sinir ağlarından,üretken modellerin temellerine kadar görmüş ve o dönemlerde çalışmalar yapmıştır
+- **Production-focused** — real products, not demos.
+- **International** — open to everyone in the world.
+- **Open collaboration** — anyone can contribute; we stand against monopolization.
+- **Independent** — we do not depend on a single central structure, state or company; we work for the uncensored and accessible nature of the internet as a whole, not only of AI.
+- **Experience** — our core team has worked through everything from simple neural networks to the foundations of generative models.
 
-## Liderlik Tablosu
+## Leaderboard
 
-Araştırmacılarımızın katkıları şeffaf bir defterde tutulur; puanlar herkesin görebildiği kurallara göre hesaplanır.
+Our researchers' contributions are kept in a transparent ledger; points are computed from rules that anyone can read.
 
 <!-- dsl:leaderboard top=5 -->
 
-[Tüm liste, puan kuralları ve nasıl katkı eklenir →](leaderboard.md)
+[Full list, scoring rules and how to add a contribution →](leaderboard.md)
 
-## Hızlı Başlangıç
+## Quick Start
 
-1. [Kuruluma Genel Bakış](getting-started/overview.md) sayfasını oku.
-2. [Katkı Rehberi](getting-started/contributing.md)'ni incele.
-3. [Projeler](projects/index.md) sayfasından mevcut çalışmalara göz at.
-
+1. Read the [Setup Overview](getting-started/overview.md) page.
+2. Check out the [Contributing Guide](getting-started/contributing.md).
+3. Browse the current work on the [Projects](projects/index.md) page.
 
 ---
-
-

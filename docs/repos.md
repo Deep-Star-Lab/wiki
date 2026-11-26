@@ -1,10 +1,10 @@
-# Depolar
+# Repositories
 
-Deep Star Lab'ın [GitHub organizasyonundaki](https://github.com/Deep-Star-Lab) herkese açık depolar.
+Public repositories in the Deep Star Lab [GitHub organization](https://github.com/Deep-Star-Lab).
 
-!!! info "Bu liste kendiliğinden güncellenir"
-    Depolar, site her derlendiğinde (her gün ve her `main` push'unda) GitHub'dan çekilir.
-    Bir depoyu gizlemek ya da öne almak için [`data/repos.yml`](https://github.com/Deep-Star-Lab/wiki/blob/main/data/repos.yml)
-    dosyasındaki `exclude` / `pinned` alanlarını kullanın.
+!!! info "This list updates itself"
+    Repositories are fetched from GitHub every time the site is built (daily and on every push to `main`).
+    To hide or pin a repository, use the `exclude` / `pinned` fields in
+    [`data/repos.yml`](https://github.com/Deep-Star-Lab/wiki/blob/main/data/repos.yml).
 
 <!-- dsl:repos -->

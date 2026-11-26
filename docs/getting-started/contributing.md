@@ -1,49 +1,49 @@
-# Katkı Rehberi
+# Contributing Guide
 
-Deep Star Lab'a katkı sunmak isteyenler için kısa bir yol haritası.
+A short roadmap for those who want to contribute to Deep Star Lab.
 
-## Wiki İçın Yardım Türleri
+## Ways to Help the Wiki
 
-- Yeni proje kaydı ekleme
-- Makale özeti çıkarma
-- Kod dökümantasyonu yardımı
-- Kendi içeriklerinizi mirrorlamak
-- Mevcut sayfaları güncelleme / çeviri
-- Hata düzeltme ve öneri (issue)
+- Add a new project record
+- Summarize papers
+- Help with code documentation
+- Mirror your own content
+- Update / translate existing pages
+- Report bugs and suggestions (issues)
 
-## Projeler İçin Yardım Türleri
+## Ways to Help Projects
 
-- Kaynak veya işlem gücü desteği
-- Literatür taraması için yardım
-- Kod temizliğini sağlamak, matematiksel yardım
-- Proje çekirdeğinde yardım
+- Resource or compute support
+- Help with literature review
+- Code cleanup and mathematical help
+- Help with the project core
 
-## Adımlar
+## Steps
 
-1. Repoyu fork'layın
-2. Değişikliklerinizi yapın,paket kurulumunu halledin ve  `mkdocs serve` ile önizle.
-3. Değişikliklerinizi pushlayın
-4. Pull request aç ve kısa bir açıklama ekle
+1. Fork the repository
+2. Make your changes, install the packages and preview with `mkdocs serve`
+3. Push your changes
+4. Open a pull request and add a short description
 
-## Yazar ve çevirmen künyesi
+## Author and translator byline
 
-Her kişi `data/authors.yml` içinde **bir kez** tanımlanır (`ad-soyad` kimliği, "Ad Soyad" adı). Sayfalarda isim yazmak yerine
-front matter'da kimlik kullanılır; başlığın altındaki künye otomatik oluşur:
+Each person is defined **once** in `data/authors.yml` (an `first-last` id and a "First Last" name). Pages use ids in the
+front matter instead of typing names; the byline under the title is generated automatically:
 
 ```yaml
 ---
-title: Makale başlığı
-authors: [ad-soyad, baska-yazar]      # orijinal yazarlar
-translators: [berkan-dogan]           # çevirmenler
+title: Article title
+authors: [first-last, another-author]   # original authors
+translators: [berkan-dogan]             # translators
 date_translated: 2026-06-01
 original_url: https://...
 ---
 ```
 
-Kimlik `authors.yml`'de yoksa derleme açık bir hata verir. Çevirilerde terimler için [Sözlük](../resources/glossary.md)'ü kullanın.
-Katkınızın [Liderlik Tablosu](../leaderboard.md)'na girmesi için `data/contributions.yml` dosyasına kanıtıyla bir giriş ekleyin.
-Genel [Kurallar](../rules.md) için ilgili sayfaya bakın.
+If an id is missing from `authors.yml`, the build fails with a clear error. Use the [Glossary](../resources/glossary.md) for terminology in translations.
+To get your contribution onto the [Leaderboard](../leaderboard.md), add an entry with proof to `data/contributions.yml`.
+See the [Rules](../rules.md) page for the general rules.
 
 !!! note
-    Türkçe içerik varsayılan dildir. Her sayfanın `.en.md` uzantılı
-    İngilizce karşılığını eklemeyi unutma.
+    Turkish is the default language. Don't forget to add the English
+    counterpart of each page with the `.en.md` extension.

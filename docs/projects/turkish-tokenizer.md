@@ -1,42 +1,42 @@
 ---
-title: Türkçeye Özel Morfolojik Tokenizer
-summary: Türkçenin morfolojik yapısına uygun, dil modellerinin ilk katmanına doğrudan bağlanabilen bir tokenizer şablonu.
+title: Morphological Tokenizer for Turkish
+summary: A tokenizer template built around Turkish morphology that connects directly to a language model's first layer.
 stage: active
 order: 10
 owners: []
 ---
 
-# Türkçeye Özel Morfolojik Tokenizer
+# Morphological Tokenizer for Turkish
 
-!!! note "Taslak sayfa"
-    Bu sayfa projenin kısa açıklamasından oluşturulmuş bir iskelettir; ayrıntıları proje sorumluları ekleyecek.
+!!! note "Draft page"
+    This page is a skeleton built from the project short description; the maintainers will add the details.
 
-## Özet
+## Summary
 
-Bu proje, Türkçenin morfolojik yapısını ve diğer gereksinimlerini dikkate alan bir [tokenizer](../resources/glossary.md#tokenizer)
-şablonu geliştiriyor. Amaç, tokenizer'ın dil modellerinin ilk katmanına doğrudan bağlanabilmesi.
+This project develops a [tokenizer](../resources/glossary.md#tokenizer) template that takes the morphological structure
+and other requirements of Turkish into account. The goal is for the tokenizer to connect directly to a language model's first layer.
 
-## Neden?
+## Why?
 
-Türkçe bir [eklemeli dildir](../resources/glossary.md#agglutinative): anlam, köke eklenen eklerle kurulur.
-Tokenizer'ın bu yapıyı ([morfoloji](../resources/glossary.md#morphology)) hesaba katması, dilin gereksinimlerine uygun bir
-başlangıç noktası sağlar.
+Turkish is an [agglutinative language](../resources/glossary.md#agglutinative): meaning is built by affixes attached to a root.
+A tokenizer that accounts for this structure ([morphology](../resources/glossary.md#morphology)) gives a starting point
+that fits the needs of the language.
 
-## Yaklaşım
+## Approach
 
-_Ayrıntılar proje sorumluları tarafından eklenecek._ İlgili okumalar için
-[Öğrenme Kaynakları](../resources/learning.md#konu-tokenizer) sayfasındaki tokenizer bölümüne bakın.
+_Details will be added by the project maintainers._ For related reading, see the tokenizer section on the
+[Learning Resources](../resources/learning.md#konu-tokenizer) page.
 
-## Durum
+## Status
 
-Aktif geliştirme aşamasında.
+Under active development.
 
-## Yol haritası
+## Roadmap
 
-- [ ] Hedefler ve değerlendirme ölçütlerinin yazılması
-- [ ] İlk çalışan sürüm
-- [ ] Değerlendirme sonuçlarının paylaşılması
+- [ ] Write down goals and evaluation criteria
+- [ ] First working version
+- [ ] Share evaluation results
 
-## Nasıl katılırım?
+## How to join
 
-Katılmak için [Katkı Rehberi](../getting-started/contributing.md)'ni okuyun ve Discord'da proje sorumlularına ulaşın.
+Read the [Contributing Guide](../getting-started/contributing.md) and reach the project maintainers on Discord.
