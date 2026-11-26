@@ -45,5 +45,5 @@ Katkınızın [Liderlik Tablosu](../leaderboard.md)'na girmesi için `data/contr
 Genel [Kurallar](../rules.md) için ilgili sayfaya bakın.
 
 !!! note
-    Türkçe içerik varsayılan dildir. Her sayfanın `.en.md` uzantılı
-    İngilizce karşılığını eklemeyi unutma.
+    İngilizce içerik varsayılan dildir. Her sayfanın `.tr.md` uzantılı
+    Türkçe karşılığını eklemeyi unutma.

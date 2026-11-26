@@ -9,7 +9,6 @@ authors:
   - thomas-wolf
 translators:
   - berkan-dogan
-  - enes-taha-kocyigit
 date_translated: 2026-06-01
 original_url: https://huggingface.co/blog/1_58_llm_extreme_quantization
 ---

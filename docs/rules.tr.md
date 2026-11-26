@@ -25,7 +25,7 @@ kişiye yönelik hakaret, taciz ve ayrımcılık kabul edilmez.
 
 - Değişiklikler pull request ile yapılır ve en az bir kişi tarafından incelenir.
 - PR açıklamasında *ne* ve *neden* yazılı olsun. Site `mkdocs build --strict` ile derlenebilmelidir.
-- Her yeni sayfanın İngilizce karşılığı (`.en.md`) eklenir; en azından başlık ve özet.
+- Her yeni sayfanın Türkçe karşılığı (`.tr.md`) eklenir; en azından başlık ve özet.
 - Büyük değişikliklerden önce bir issue açıp fikrinizi paylaşın.
 
 ## 5. Liderlik tablosu dürüstlüğü

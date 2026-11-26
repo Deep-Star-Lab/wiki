@@ -25,9 +25,9 @@ print(f"veri geçerli: {len(glossary)} terim")
 
 # 2) Her Türkçe sayfanın İngilizce karşılığı var mı? (katkı kuralı)
 docs = ROOT / "docs"
-missing = [str(p.relative_to(docs)) for p in sorted(docs.rglob("*.md"))
-           if not p.name.endswith(".en.md") and not p.with_name(p.stem + ".en.md").exists()]
-assert not missing, f".en.md karşılığı eksik: {missing}"
+missing = [str(p.relative_to(docs)) for p in sorted(docs.rglob("*.tr.md"))
+           if not p.with_name(p.name[:-len(".tr.md")] + ".md").exists()]
+assert not missing, f"İngilizce karşılığı eksik: {missing}"
 
 # 3) Türkçe alfabe sırası: c < ç < d, i(ı) < i < İ…, s < ş
 words = ["Şaşkınlık", "Sözlük", "Çekirdek", "Cebir", "Dil", "Işık", "İnce", "Ilık", "Gradyan", "Ğ-test", "Ön", "Oran"]

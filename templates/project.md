@@ -1,6 +1,6 @@
 ---
-# Yeni proje sayfası şablonu — docs/projects/<kisa-ad>.md olarak kopyalayın,
-# sonra <kisa-ad>.en.md ile İngilizce karşılığını ekleyin.
+# Yeni proje sayfası şablonu — docs/projects/<kisa-ad>.md olarak kopyalayın (İngilizce varsayılan),
+# sonra <kisa-ad>.tr.md ile Türkçe karşılığını ekleyin.
 title: Proje adı
 summary: Projeyi anlatan tek cümle (proje listesindeki kartta görünür).
 stage: planned          # active | planned | paused | done

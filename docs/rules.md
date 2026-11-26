@@ -25,7 +25,7 @@ personal insults, harassment and discrimination are not tolerated.
 
 - Changes are made through pull requests and reviewed by at least one person.
 - State *what* and *why* in the PR description. The site must build with `mkdocs build --strict`.
-- Every new page gets an English counterpart (`.en.md`); at minimum the title and a summary.
+- Every new page gets a Turkish counterpart (`.tr.md`); at minimum the title and a summary.
 - Before large changes, open an issue to share your idea.
 
 ## 5. Leaderboard integrity

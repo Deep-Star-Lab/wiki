@@ -45,5 +45,5 @@ To get your contribution onto the [Leaderboard](../leaderboard.md), add an entry
 See the [Rules](../rules.md) page for the general rules.
 
 !!! note
-    Turkish is the default language. Don't forget to add the English
-    counterpart of each page with the `.en.md` extension.
+    English is the default language. Don't forget to add the Turkish
+    counterpart of each page with the `.tr.md` extension.
