@@ -54,5 +54,5 @@ Our principle of independence and accessibility means ideas and information circ
 ## 9. Enforcement
 
 For violations we apply, in order: a verbal warning → temporary suspension → permanent removal; severe violations
-may skip steps. You can report a violation to a moderator on Discord or by opening an issue on GitHub.
+may skip steps. You can report a violation to a moderator on Slack or by opening an issue on GitHub.
 Decisions can be appealed.

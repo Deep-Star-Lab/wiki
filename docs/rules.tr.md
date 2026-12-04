@@ -54,5 +54,5 @@ Bağımsızlık ve erişilebilirlik ilkemiz, fikirlerin ve bilginin serbestçe d
 ## 9. Uygulama
 
 Kural ihlallerinde sırayla: sözlü uyarı → geçici uzaklaştırma → kalıcı çıkarma uygulanır; ağır ihlallerde
-adımlar atlanabilir. Bir ihlali bir moderatöre Discord üzerinden ya da GitHub'da issue açarak bildirebilirsiniz.
+adımlar atlanabilir. Bir ihlali bir moderatöre Slack üzerinden ya da GitHub'da issue açarak bildirebilirsiniz.
 Kararlara itiraz edilebilir.

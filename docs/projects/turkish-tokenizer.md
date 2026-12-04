@@ -39,4 +39,4 @@ Under active development.
 
 ## How to join
 
-Read the [Contributing Guide](../getting-started/contributing.md) and reach the project maintainers on Discord.
+Read the [Contributing Guide](../getting-started/contributing.md) and reach the project maintainers on Slack.

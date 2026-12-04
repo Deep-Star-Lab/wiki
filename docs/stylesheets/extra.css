@@ -69,6 +69,20 @@
   --md-accent-fg-color: var(--dsl-accent);
 }
 
+/* ---- Ana sayfa topluluk çağrısı ---- */
+.dsl-cta {
+  margin: 1.2em 0;
+}
+.dsl-cta p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0;
+}
+.dsl-cta .md-button {
+  margin: 0;
+}
+
 /* ---- İnce dokunuşlar ---- */
 .md-header {
   border-bottom: 1px solid rgba(42, 110, 242, 0.25);

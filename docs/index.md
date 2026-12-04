@@ -7,6 +7,12 @@ open-source tooling, and the solutions our members use in the real world.
 We oppose the concentration of AI in the hands of large companies and radicalization among users.
 We stand for AI ethics and are against the thoughtless use of this technology.
 
+<!-- TODO: Slack davet bağlantısını ve X hesabını gerçek adreslerle değiştirin. -->
+<div class="dsl-cta" markdown>
+[Join our community :fontawesome-brands-slack:](https://deepstarlab.slack.com){ .md-button .md-button--primary }
+[Follow us on X :fontawesome-brands-x-twitter:](https://x.com/deepstarlab){ .md-button }
+</div>
+
 !!! tip "What is this wiki?"
     This space gathers getting-started guides, project records, resources and
     community rules in one place.

@@ -33,4 +33,4 @@ Aktif geliştirme aşamasında.
 
 ## Nasıl katılırım?
 
-Katılmak için [Katkı Rehberi](../getting-started/contributing.md)'ni okuyun ve Discord'da proje sorumlularına ulaşın.
+Katılmak için [Katkı Rehberi](../getting-started/contributing.md)'ni okuyun ve Slack'te proje sorumlularına ulaşın.

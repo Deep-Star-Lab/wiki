@@ -20,13 +20,13 @@ Büyük Dil Modelleri (LLM'ler) boyut ve karmaşıklık bakımından büyüdük�
 [BitNet](https://arxiv.org/abs/2402.17764), her parametreyi yalnızca üç değerle temsil eden özel bir transformatör mimarisidur: `(-1, 0, 1)`. Bu sayede parametre başına yalnızca 1,58 yani $log_2(3)$ bitlik aşırı bir kuantizasyon sağlanır. Ancak bunun için modelin sıfırdan eğitilmesi gerekmektedir. Sonuçlar etkileyici olsa da herkesin bir LLM'i önceden eğitecek bütçesi yoktur. Bu kısıtlamanın üstesinden gelmek için, mevcut bir modeli 1,58 bite ince ayar yaparak dönüştürmeye olanak tanıyan birkaç tekniği araştırdık! Nasıl yaptığımızı öğrenmek için okumaya devam edin!
 
 ## İçindekiler
-- [Özet](#özet)
-- [BitNet Daha Ayrıntılı Nedir?](#bitnet-daha-ayrıntılı-nedir)
-- [1.58b'de Ön Eğitim Sonuçları](#158bde-ön-eğitim-sonuçları)
+- [Özet](#ozet)
+- [BitNet Daha Ayrıntılı Nedir?](#bitnet-daha-ayrntl-nedir)
+- [1.58b'de Ön Eğitim Sonuçları](#158bde-on-egitim-sonuclar)
 - [1.58 Bitte İnce Ayar](#158-bitte-ince-ayar)
-- [Özel Çekirdekler ve Kıyaslamalar](#özel-çekirdekler-ve-kıyaslamalar)
-- [Sonuç](#sonuç)
-- [Teşekkürler](#teşekkürler)
+- [Özel Çekirdekler ve Kıyaslamalar](#ozel-cekirdekler-ve-kyaslamalar)
+- [Sonuç](#sonuc)
+- [Teşekkürler](#tesekkurler)
 - [Ek Kaynaklar](#ek-kaynaklar)
 
 ## Özet
@@ -110,194 +110,190 @@ $$X_{dequantized} = X_q \times scale_x$$
 Formülleri daha net hâle getirmek için 3x3 matris kullanan ağırlık ve aktivasyon kuantizasyonu örnekleri aşağıda verilmiştir:
 
 ---
-<details>
-  <summary>Örnek 1: Ağırlık Matrisi Kuantizasyonu</summary>
+??? example "Örnek 1: Ağırlık Matrisi Kuantizasyonu"
 
-  Ağırlık matrisi $W$ şöyle olsun:
+    Ağırlık matrisi $W$ şöyle olsun:
 
-  $$
-  W =
-  \begin{bmatrix}
-  0.8 & -0.5 & 1.2 \\
-  -1.5 & 0.4 & -0.9 \\
-  1.3 & -0.7 & 0.2
-  \end{bmatrix}
-  $$
+    $$
+    W =
+    \begin{bmatrix}
+    0.8 & -0.5 & 1.2 \\
+    -1.5 & 0.4 & -0.9 \\
+    1.3 & -0.7 & 0.2
+    \end{bmatrix}
+    $$
 
-  **Adım 1: Ağırlıklar İçin Ölçeği Hesapla**
+    **Adım 1: Ağırlıklar İçin Ölçeği Hesapla**
   
-  Formülü kullanarak:
+    Formülü kullanarak:
 
-  $$scale_w = \frac{1}{\frac{1}{nm} \sum_{ij} |W_{ij}|}$$
+    $$scale_w = \frac{1}{\frac{1}{nm} \sum_{ij} |W_{ij}|}$$
 
-  $W$'nin ortalama mutlak değerini hesaplarız:
+    $W$'nin ortalama mutlak değerini hesaplarız:
 
-  $$\frac{1}{nm} \sum_{ij} |W_{ij}| = \frac{1}{9}(0.8 + 0.5 + 1.2 + 1.5 + 0.4 + 0.9 + 1.3 + 0.7 + 0.2) = \frac{1}{9}(7.5) = 0.8333$$
+    $$\frac{1}{nm} \sum_{ij} |W_{ij}| = \frac{1}{9}(0.8 + 0.5 + 1.2 + 1.5 + 0.4 + 0.9 + 1.3 + 0.7 + 0.2) = \frac{1}{9}(7.5) = 0.8333$$
 
-  Ölçek faktörü şöyle olur:
+    Ölçek faktörü şöyle olur:
 
-  $$scale_w = \frac{1}{0.8333} \approx 1.2$$
+    $$scale_w = \frac{1}{0.8333} \approx 1.2$$
 
-  **Adım 2: Ağırlık Matrisini Kuantize Et**
+    **Adım 2: Ağırlık Matrisini Kuantize Et**
   
-  Formülü kullanarak:
+    Formülü kullanarak:
 
-  $$W_q = \text{clamp}_{[-1, 1]}(\text{round}(W \times scale_w))$$
+    $$W_q = \text{clamp}_{[-1, 1]}(\text{round}(W \times scale_w))$$
 
-  Önce ağırlıkları $scale_w \approx 1.2$ ile ölçeklendiririz:
+    Önce ağırlıkları $scale_w \approx 1.2$ ile ölçeklendiririz:
 
-  $$
-  W \times scale_w =
-  \begin{bmatrix}
-  0.8 \times 1.2 & -0.5 \times 1.2 & 1.2 \times 1.2 \\
-  -1.5 \times 1.2 & 0.4 \times 1.2 & -0.9 \times 1.2 \\
-  1.3 \times 1.2 & -0.7 \times 1.2 & 0.2 \times 1.2
-  \end{bmatrix}
-  =
-  \begin{bmatrix}
-  0.96 & -0.6 & 1.44 \\
-  -1.8 & 0.48 & -1.08 \\
-  1.56 & -0.84 & 0.24
-  \end{bmatrix}
-  $$
+    $$
+    W \times scale_w =
+    \begin{bmatrix}
+    0.8 \times 1.2 & -0.5 \times 1.2 & 1.2 \times 1.2 \\
+    -1.5 \times 1.2 & 0.4 \times 1.2 & -0.9 \times 1.2 \\
+    1.3 \times 1.2 & -0.7 \times 1.2 & 0.2 \times 1.2
+    \end{bmatrix}
+    =
+    \begin{bmatrix}
+    0.96 & -0.6 & 1.44 \\
+    -1.8 & 0.48 & -1.08 \\
+    1.56 & -0.84 & 0.24
+    \end{bmatrix}
+    $$
 
-  Ardından değerleri yuvarlayıp $[-1, 1]$ aralığına kısıtlarız:
+    Ardından değerleri yuvarlayıp $[-1, 1]$ aralığına kısıtlarız:
 
-  $$
-  W_q =
-  \begin{bmatrix}
-  1 & -1 & 1 \\
-  -1 & 0 & -1 \\
-  1 & -1 & 0
-  \end{bmatrix}
-  $$
+    $$
+    W_q =
+    \begin{bmatrix}
+    1 & -1 & 1 \\
+    -1 & 0 & -1 \\
+    1 & -1 & 0
+    \end{bmatrix}
+    $$
 
-  **Adım 3: Ağırlıkları Tekrar Ölçeklendir**
+    **Adım 3: Ağırlıkları Tekrar Ölçeklendir**
   
-  Son olarak ağırlıkları şu formülle tekrar ölçeklendiririz:
+    Son olarak ağırlıkları şu formülle tekrar ölçeklendiririz:
 
-  $$W_{dequantized} = W_q \times scale_w$$
+    $$W_{dequantized} = W_q \times scale_w$$
 
-  scale_w'yi yerine koyduğumuzda:
+    scale_w'yi yerine koyduğumuzda:
 
-  $$
-  W_{dequantized} =
-  \begin{bmatrix}
-  1 \times 1.2 & -1 \times 1.2 & 1 \times 1.2 \\
-  -1 \times 1.2 & 0 \times 1.2 & -1 \times 1.2 \\
-  1 \times 1.2 & -1 \times 1.2 & 0 \times 1.2
-  \end{bmatrix}
-  =
-  \begin{bmatrix}
-  1.2 & -1.2 & 1.2 \\
-  -1.2 & 0 & -1.2 \\
-  1.2 & -1.2 & 0
-  \end{bmatrix}
-  $$
-
-</details>
-
-<details>
-  <summary>Örnek 2: Aktivasyon Matrisi Kuantizasyonu</summary>
-
-  Aktivasyon matrisi $X$ şöyle olsun:
-
-  $$
-  X =
-  \begin{bmatrix}
-  1.0 & -0.6 & 0.7 \\
-  -0.9 & 0.4 & -1.2 \\
-  0.8 & -0.5 & 0.3
-  \end{bmatrix}
-  $$
+    $$
+    W_{dequantized} =
+    \begin{bmatrix}
+    1 \times 1.2 & -1 \times 1.2 & 1 \times 1.2 \\
+    -1 \times 1.2 & 0 \times 1.2 & -1 \times 1.2 \\
+    1 \times 1.2 & -1 \times 1.2 & 0 \times 1.2
+    \end{bmatrix}
+    =
+    \begin{bmatrix}
+    1.2 & -1.2 & 1.2 \\
+    -1.2 & 0 & -1.2 \\
+    1.2 & -1.2 & 0
+    \end{bmatrix}
+    $$
 
 
-  **Adım 1: Aktivasyonlar İçin Ölçeği Hesapla**  
+??? example "Örnek 2: Aktivasyon Matrisi Kuantizasyonu"
 
-  Her satır (veya kanal) için maksimum mutlak değeri hesaplayın:
+    Aktivasyon matrisi $X$ şöyle olsun:
 
-  - **Satır 1**: Maksimum mutlak değer = 1.0
-  - **Satır 2**: Maksimum mutlak değer = 1.2
-  - **Satır 3**: Maksimum mutlak değer = 0.8
-
-  Her satır için ölçek faktörlerini hesaplayın:
-
-
-  $$
-  \text{scale} = \begin{bmatrix}
-  \frac{127}{1.0} \\
-  \frac{127}{1.2} \\
-  \frac{127}{0.8}
-  \end{bmatrix}
-  =
-  \begin{bmatrix}
-  127 \\
-  105.83 \\
-  158.75
-  \end{bmatrix}
-  $$
+    $$
+    X =
+    \begin{bmatrix}
+    1.0 & -0.6 & 0.7 \\
+    -0.9 & 0.4 & -1.2 \\
+    0.8 & -0.5 & 0.3
+    \end{bmatrix}
+    $$
 
 
-  **Adım 2: Aktivasyon Matrisini Kuantize Et**  
+    **Adım 1: Aktivasyonlar İçin Ölçeği Hesapla**  
 
-  Formülü kullanarak:
+    Her satır (veya kanal) için maksimum mutlak değeri hesaplayın:
+
+    - **Satır 1**: Maksimum mutlak değer = 1.0
+    - **Satır 2**: Maksimum mutlak değer = 1.2
+    - **Satır 3**: Maksimum mutlak değer = 0.8
+
+    Her satır için ölçek faktörlerini hesaplayın:
+
+
+    $$
+    \text{scale} = \begin{bmatrix}
+    \frac{127}{1.0} \\
+    \frac{127}{1.2} \\
+    \frac{127}{0.8}
+    \end{bmatrix}
+    =
+    \begin{bmatrix}
+    127 \\
+    105.83 \\
+    158.75
+    \end{bmatrix}
+    $$
+
+
+    **Adım 2: Aktivasyon Matrisini Kuantize Et**  
+
+    Formülü kullanarak:
   
 
-  $$X_q = \text{clamp}_{[-128,127]}(\text{round}(X \times \text{scale}))$$
+    $$X_q = \text{clamp}_{[-128,127]}(\text{round}(X \times \text{scale}))$$
 
-  Aktivasyonları ölçeklendirin:
+    Aktivasyonları ölçeklendirin:
 
-  $$
-  X \times \text{scale} =
-  \begin{bmatrix}
-  1.0 \times 127 & -0.6 \times 127 & 0.7 \times 127 \\
-  -0.9 \times 105.83 & 0.4 \times 105.83 & -1.2 \times 105.83 \\
-  0.8 \times 158.75 & -0.5 \times 158.75 & 0.3 \times 158.75
-  \end{bmatrix}
-  =
-  \begin{bmatrix}
-  127 & -76.2 & 88.9 \\
-  -95.2 & 42.3 & -127 \\
-  127 & -79.4 & 47.6
-  \end{bmatrix}
-  $$
+    $$
+    X \times \text{scale} =
+    \begin{bmatrix}
+    1.0 \times 127 & -0.6 \times 127 & 0.7 \times 127 \\
+    -0.9 \times 105.83 & 0.4 \times 105.83 & -1.2 \times 105.83 \\
+    0.8 \times 158.75 & -0.5 \times 158.75 & 0.3 \times 158.75
+    \end{bmatrix}
+    =
+    \begin{bmatrix}
+    127 & -76.2 & 88.9 \\
+    -95.2 & 42.3 & -127 \\
+    127 & -79.4 & 47.6
+    \end{bmatrix}
+    $$
 
-  Değerleri yuvarlayıp $[-128, 127]$ aralığına kısıtlayın:
+    Değerleri yuvarlayıp $[-128, 127]$ aralığına kısıtlayın:
 
-  $$
-  X_q =
-  \begin{bmatrix}
-  127 & -76 & 89 \\
-  -95 & 42 & -127 \\
-  127 & -79 & 48
-  \end{bmatrix}
-  $$
+    $$
+    X_q =
+    \begin{bmatrix}
+    127 & -76 & 89 \\
+    -95 & 42 & -127 \\
+    127 & -79 & 48
+    \end{bmatrix}
+    $$
 
-  **Adım 3: Aktivasyonları Tekrar Ölçeklendir**  
+    **Adım 3: Aktivasyonları Tekrar Ölçeklendir**  
 
-  Son olarak aktivasyonları şu formülle tekrar ölçeklendirin:
+    Son olarak aktivasyonları şu formülle tekrar ölçeklendirin:
 
   
-  $$X_{dequantized} = X_q \times \frac{1}{\text{scale}}$$
+    $$X_{dequantized} = X_q \times \frac{1}{\text{scale}}$$
 
-  Ölçekleri yerine koyduğumuzda:
+    Ölçekleri yerine koyduğumuzda:
 
-  $$
-  X_{dequantized} =
-  \begin{bmatrix}
-  127 \times \frac{1}{127} & -76 \times \frac{1}{127} & 89 \times \frac{1}{127} \\
-  -95 \times \frac{1}{105.83} & 42 \times \frac{1}{105.83} & -127 \times \frac{1}{105.83} \\
-  127 \times \frac{1}{158.75} & -79 \times \frac{1}{158.75} & 48 \times \frac{1}{158.75}
-  \end{bmatrix}
-  =
-  \begin{bmatrix}
-  1.0 & -0.6 & 0.7 \\
-  -0.9 & 0.4 & -1.2 \\
-  0.8 & -0.5 & 0.3
-  \end{bmatrix}
-  $$
+    $$
+    X_{dequantized} =
+    \begin{bmatrix}
+    127 \times \frac{1}{127} & -76 \times \frac{1}{127} & 89 \times \frac{1}{127} \\
+    -95 \times \frac{1}{105.83} & 42 \times \frac{1}{105.83} & -127 \times \frac{1}{105.83} \\
+    127 \times \frac{1}{158.75} & -79 \times \frac{1}{158.75} & 48 \times \frac{1}{158.75}
+    \end{bmatrix}
+    =
+    \begin{bmatrix}
+    1.0 & -0.6 & 0.7 \\
+    -0.9 & 0.4 & -1.2 \\
+    0.8 & -0.5 & 0.3
+    \end{bmatrix}
+    $$
 
-</details>
 
 ---
 
@@ -429,7 +425,7 @@ Bu durum, `nanotron`'da sütun doğrusal ve satır doğrusal ağırlıklar için
 
 - $\text{scale} = 50.25$ için $w.abs().mean() = 0.0199$, bu da $\text{std} = 0.025$ sonucunu verir ve ilk standart sapmamızla örtüşür. Standart sapmayı türetmek için kullanılan formül, $|w|$'nin yarı-normal dağılımının beklenti değerine dayanır:
 
-  $$\mathbb{E}(|w|) = \text{std}(w) \cdot \sqrt{\frac{2}{\pi}}$$
+    $$\mathbb{E}(|w|) = \text{std}(w) \cdot \sqrt{\frac{2}{\pi}}$$
 
 - $\text{scale} = 402$ için $w.abs().mean() = 0.0025$, bu da $\text{std} = 0.00325$ sonucunu verir.
 

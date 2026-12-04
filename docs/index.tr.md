@@ -7,6 +7,12 @@ Burada model karşılaştırmasından çok işin matematiği ve yazılım kısm�
 Yapay zekanın büyük şirketlerin elinde tekelleşmesine ve kullanıcılar arası radikalleşmeye karşıyız.
 Yapay zeka etiğini savunuyor, bu teknolojinin bilinçsizce kullanılmasına karşı çıkıyoruz.
 
+<!-- TODO: Slack davet bağlantısını ve X hesabını gerçek adreslerle değiştirin. -->
+<div class="dsl-cta" markdown>
+[Join our community :fontawesome-brands-slack:](https://deepstarlab.slack.com){ .md-button .md-button--primary }
+[X'te takip et :fontawesome-brands-x-twitter:](https://x.com/deepstarlab){ .md-button }
+</div>
+
 !!! tip "Bu wiki nedir?"
     Bu alan; başlangıç rehberlerini, proje kayıtlarını, kaynakları ve
     topluluk kurallarını tek bir yerde toplar.
