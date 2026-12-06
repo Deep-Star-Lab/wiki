@@ -135,9 +135,10 @@ extra:
   social:
     - icon: fontawesome/brands/github
       link: https://github.com/Deep-Star-Lab/wiki
-    # TODO: Slack davet bağlantısını ve X hesabını gerçek adreslerle değiştirin.
-    - icon: fontawesome/brands/slack
-      link: https://deepstarlab.slack.com
+    # TODO: Slack davet bağlantısı hazır olunca aşağıdaki satırların yorumunu kaldırın.
+    # - icon: fontawesome/brands/slack
+    #   link: https://deepstarlab.slack.com
+    # TODO: X hesabını doğrulayın.
     - icon: fontawesome/brands/x-twitter
       link: https://x.com/deepstarlab
 

@@ -122,14 +122,139 @@ a:hover {
   background-color: var(--dsl-bg-alt);
 }
 
-.md-button--primary {
+/* ---- Butonlar ----
+   Material kuralları .md-typeset ile başladığı için özgüllükte onları geçmek gerekir;
+   aksi halde siyah zemin üzerinde siyah buton oluşur. */
+.md-typeset .md-button {
+  color: var(--dsl-accent);
+  border-color: var(--dsl-accent);
+  border-radius: 0.4rem;
+}
+.md-typeset .md-button:hover,
+.md-typeset .md-button:focus {
+  color: #ffffff;
+  background-color: var(--dsl-accent);
+  border-color: var(--dsl-accent);
+}
+.md-typeset .md-button--primary {
   background-color: var(--dsl-accent);
   border-color: var(--dsl-accent);
   color: #ffffff;
 }
-.md-button--primary:hover {
+.md-typeset .md-button--primary:hover,
+.md-typeset .md-button--primary:focus {
   background-color: var(--dsl-accent-hover);
   border-color: var(--dsl-accent-hover);
+  color: #ffffff;
+}
+/* Tıklanamaz buton (href yok); bağlantı hazır olunca href eklenip sınıf kaldırılır */
+.md-typeset .dsl-btn--disabled,
+.md-typeset .dsl-btn--disabled:hover,
+.md-typeset .dsl-btn--disabled:focus {
+  color: rgba(255, 255, 255, 0.55);
+  background-color: transparent;
+  border-color: rgba(255, 255, 255, 0.25);
+  cursor: not-allowed;
+  user-select: none;
+}
+[data-md-color-scheme="default"] .md-typeset .dsl-btn--disabled,
+[data-md-color-scheme="default"] .md-typeset .dsl-btn--disabled:hover,
+[data-md-color-scheme="default"] .md-typeset .dsl-btn--disabled:focus {
+  color: rgba(0, 0, 0, 0.45);
+  border-color: rgba(0, 0, 0, 0.2);
+}
+
+/* ==========================================================
+   Ana sayfa
+   ========================================================== */
+.md-content__button:has(~ .dsl-hero),
+.md-content:has(.dsl-hero) .md-content__button { display: none; }
+
+.dsl-hero {
+  margin: 1rem 0 2.5rem;
+  padding: 3.5rem 2rem 3rem;
+  border: 1px solid rgba(42, 110, 242, 0.25);
+  border-radius: 0.8rem;
+  text-align: center;
+  background:
+    radial-gradient(ellipse 70% 90% at 50% 0%, rgba(42, 110, 242, 0.28), transparent 70%),
+    var(--dsl-bg-alt);
+}
+[data-md-color-scheme="default"] .dsl-hero {
+  background:
+    radial-gradient(ellipse 70% 90% at 50% 0%, rgba(42, 110, 242, 0.16), transparent 70%),
+    #f6f8fc;
+}
+.dsl-hero__eyebrow {
+  margin: 0 0 0.6rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--dsl-accent);
+}
+.md-typeset .dsl-hero h1 {
+  margin: 0 0 0.8rem;
+  font-size: 2.6rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-align: center;
+  color: inherit;
+}
+.dsl-hero__lead {
+  max-width: 34rem;
+  margin: 0 auto 1.6rem;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  opacity: 0.85;
+}
+.dsl-hero .dsl-cta p {
+  justify-content: center;
+  gap: 0.7rem;
+}
+.dsl-hero .dsl-cta .md-button { margin: 0; }
+
+.md-typeset .grid.cards > ul > li {
+  border-radius: 0.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: border-color 0.2s, transform 0.2s;
+}
+[data-md-color-scheme="default"] .md-typeset .grid.cards > ul > li {
+  border-color: rgba(0, 0, 0, 0.12);
+}
+.md-typeset .grid.cards > ul > li:hover {
+  border-color: var(--dsl-accent);
+  transform: translateY(-2px);
+  box-shadow: none;
+}
+.md-typeset .grid.cards .twemoji { color: var(--dsl-accent); }
+
+.md-typeset .dsl-more { display: inline-block; margin-right: 1.5rem; font-weight: 700; }
+
+@media (max-width: 44.9375em) {
+  /* Mobilde hero ekran kenarlarına yayılır, üstteki boşluk kapanır, zemin daha canlı olur */
+  .md-main__inner:has(.dsl-hero) { margin-top: 0; }
+  .md-content__inner:has(.dsl-hero) { padding-top: 0; }
+  .md-content__inner:has(.dsl-hero)::before { display: none; }
+  .dsl-hero {
+    margin: 0 -0.8rem 2rem;
+    padding: 2.6rem 1.2rem 2.2rem;
+    border-width: 0 0 1px;
+    border-radius: 0;
+    background:
+      radial-gradient(circle at 20% 0%, rgba(42, 110, 242, 0.45), transparent 55%),
+      radial-gradient(circle at 90% 100%, rgba(42, 110, 242, 0.22), transparent 55%),
+      var(--dsl-bg-alt);
+  }
+  [data-md-color-scheme="default"] .dsl-hero {
+    background:
+      radial-gradient(circle at 20% 0%, rgba(42, 110, 242, 0.25), transparent 55%),
+      radial-gradient(circle at 90% 100%, rgba(42, 110, 242, 0.12), transparent 55%),
+      #f6f8fc;
+  }
+  .md-typeset .dsl-hero h1 { font-size: 2.1rem; }
+  .dsl-hero__lead { font-size: 0.9rem; }
+  .dsl-hero .dsl-cta .md-button { width: 100%; text-align: center; }
 }
 
 

@@ -1,29 +1,98 @@
+---
+title: Deep Star Lab
+description: An independent, production-first AI community. Open-source tooling, the math behind the models, and work that ships.
+hide:
+  - navigation
+  - toc
+---
+
+<!-- TODO: Replace the Slack invite and X account with the real addresses. The Slack button is intentionally disabled until the invite link is ready. -->
+<div class="dsl-hero" markdown>
+
 # Deep Star Lab
 
-**Deep Star Lab** is a community working on AI with a **production-first** mindset.
-Here the emphasis is less on model comparisons and more on the math and software behind the work,
-open-source tooling, and the solutions our members use in the real world.
+<p class="dsl-hero__lead">
+A <strong>production-first</strong> community working on AI. We care about the math and software behind
+the models, open-source tooling, and solutions that work in the real world.
+</p>
 
-We oppose the concentration of AI in the hands of large companies and radicalization among users.
-We stand for AI ethics and are against the thoughtless use of this technology.
-
-<!-- TODO: Slack davet bağlantısını ve X hesabını gerçek adreslerle değiştirin. -->
 <div class="dsl-cta" markdown>
-[Join our community :fontawesome-brands-slack:](https://deepstarlab.slack.com){ .md-button .md-button--primary }
-[Follow us on X :fontawesome-brands-x-twitter:](https://x.com/deepstarlab){ .md-button }
+[Get started :material-arrow-right:](getting-started/overview.md){ .md-button .md-button--primary }
+[Explore projects](projects/index.md){ .md-button }
+<a class="md-button dsl-btn--disabled" aria-disabled="true" title="Coming soon">Slack :fontawesome-brands-slack: · Coming soon</a>
+[:fontawesome-brands-x-twitter: Follow on X](https://x.com/deepstarlab){ .md-button }
 </div>
 
-!!! tip "What is this wiki?"
-    This space gathers getting-started guides, project records, resources and
-    community rules in one place.
+</div>
 
 ## Why Deep Star Lab?
 
-- **Production-focused** — real products, not demos.
-- **International** — open to everyone in the world.
-- **Open collaboration** — anyone can contribute; we stand against monopolization.
-- **Independent** — we do not depend on a single central structure, state or company; we work for the uncensored and accessible nature of the internet as a whole, not only of AI.
-- **Experience** — our core team has worked through everything from simple neural networks to the foundations of generative models.
+<div class="grid cards" markdown>
+
+- :material-rocket-launch-outline:{ .lg .middle } **Production-focused**
+
+    ---
+
+    Real products, not demos.
+
+- :material-earth:{ .lg .middle } **International**
+
+    ---
+
+    Open to everyone in the world.
+
+- :material-source-branch:{ .lg .middle } **Open collaboration**
+
+    ---
+
+    Anyone can contribute. We stand against the monopolization of AI.
+
+- :material-shield-lock-outline:{ .lg .middle } **Independent**
+
+    ---
+
+    We depend on no single structure, state or company, and we work for an uncensored, accessible internet, not only for AI.
+
+- :material-brain:{ .lg .middle } **Experience**
+
+    ---
+
+    Our core team has worked through everything from simple neural networks to the foundations of generative models.
+
+- :material-scale-balance:{ .lg .middle } **Ethics first**
+
+    ---
+
+    We stand for AI ethics and against the thoughtless use of this technology.
+
+</div>
+
+## Projects
+
+<div class="grid cards" markdown>
+
+- :material-alphabetical-variant:{ .lg .middle } **[Morphological Tokenizer for Turkish](projects/turkish-tokenizer.md)**
+
+    ---
+
+    A tokenizer template built around Turkish morphology that connects directly to a language model's first layer.
+
+- :material-function-variant:{ .lg .middle } **[Custom Backward Mechanism for Ternary Models](projects/ternary-backward.md)**
+
+    ---
+
+    An alternative to STE, developed because gradients break down and rounding is non-differentiable in ternary models.
+
+- :material-database-outline:{ .lg .middle } **[Dataset Archive](projects/datasets.md)**
+
+    ---
+
+    All datasets created, collected and filtered within Deep Star Lab.
+
+</div>
+
+[All projects →](projects/index.md){ .dsl-more }
+[Repositories →](repos.md){ .dsl-more }
 
 ## Leaderboard
 
@@ -31,12 +100,28 @@ Our researchers' contributions are kept in a transparent ledger; points are comp
 
 <!-- dsl:leaderboard top=5 -->
 
-[Full list, scoring rules and how to add a contribution →](leaderboard.md)
+[Full list, scoring rules and how to add a contribution →](leaderboard.md){ .dsl-more }
 
-## Quick Start
+## Quick start
 
-1. Read the [Setup Overview](getting-started/overview.md) page.
-2. Check out the [Contributing Guide](getting-started/contributing.md).
-3. Browse the current work on the [Projects](projects/index.md) page.
+<div class="grid cards" markdown>
 
----
+- :material-numeric-1-circle-outline:{ .lg .middle } **[Setup overview](getting-started/overview.md)**
+
+    ---
+
+    Get your environment ready.
+
+- :material-numeric-2-circle-outline:{ .lg .middle } **[Contributing guide](getting-started/contributing.md)**
+
+    ---
+
+    Learn how to open your first pull request.
+
+- :material-numeric-3-circle-outline:{ .lg .middle } **[Community rules](rules.md)**
+
+    ---
+
+    How we work together.
+
+</div>
